@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>喜美超市｜美工委託製作單</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --red: #C0392B; --red-dark: #922b21; --red-light: #FADBD8; --red-pale: #FDF2F1;
+    --gold-light: #FEF9E7;
+    --text: #1C1C1C; --text-muted: #6B6B6B; --text-light: #9A9A9A;
+    --border: #E0D9D9; --bg: #FAFAF8; --white: #FFFFFF;
+    --green: #1E8449; --green-light: #D5F5E3;
+    --shadow: 0 2px 12px rgba(0,0,0,0.08); --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+  }
+  body { font-family: 'Noto Sans TC', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+  .header { background: var(--red); position: relative; overflow: hidden; }
+  .header::before { content:''; position:absolute; top:-40px; right:-40px; width:200px; height:200px; background:rgba(255,255,255,0.05); border-radius:50%; }
+  .header::after { content:''; position:absolute; bottom:-60px; left:-20px; width:160px; height:160px; background:rgba(255,255,255,0.04); border-radius:50%; }
+  .header-inner { max-width:780px; margin:0 auto; padding:2.5rem 2rem 2rem; position:relative; z-index:1; display:flex; align-items:center; gap:1.5rem; }
+  .logo-badge { width:64px; height:64px; background:rgba(255,255,255,0.15); border:2px solid rgba(255,255,255,0.3); border-radius:16px; display:flex; align-items:center; justify-content:center; font-family:'Noto Serif TC',serif; font-size:20px; color:white; font-weight:600; flex-shrink:0; }
+  .header-text h1 { font-family:'Noto Serif TC',serif; font-size:22px; font-weight:600; color:white; letter-spacing:0.05em; }
+  .header-text p { font-size:13px; color:rgba(255,255,255,0.75); margin-top:4px; }
+  .order-number-badge { margin-left:auto; background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.3); border-radius:8px; padding:6px 14px; font-size:11px; color:rgba(255,255,255,0.85); text-align:center; flex-shrink:0; }
+  .order-number-badge strong { display:block; font-size:15px; color:white; font-weight:700; letter-spacing:0.1em; }
+
+  .progress-bar { background:var(--red-dark); padding:0.75rem 2rem; }
+  .progress-inner { max-width:780px; margin:0 auto; display:flex; align-items:center; }
+  .step { display:flex; align-items:center; gap:8px; flex:1; font-size:12px; color:rgba(255,255,255,0.5); }
+  .step.active { color:white; } .step.done { color:rgba(255,255,255,0.75); }
+  .step-dot { width:22px; height:22px; border-radius:50%; border:1.5px solid rgba(255,255,255,0.3); display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:600; flex-shrink:0; }
+  .step.active .step-dot { background:white; color:var(--red); border-color:white; }
+  .step.done .step-dot { background:rgba(255,255,255,0.2); border-color:rgba(255,255,255,0.5); color:white; }
+  .step-line { flex:1; height:1px; background:rgba(255,255,255,0.2); margin:0 8px; }
+
+  .container { max-width:780px; margin:0 auto; padding:2rem 1.5rem 4rem; }
+
+  .section { background:var(--white); border-radius:16px; border:1px solid var(--border); margin-bottom:1.5rem; overflow:hidden; box-shadow:var(--shadow); }
+  .section-header { padding:1rem 1.5rem; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:10px; background:#FEFEFE; }
+  .section-icon { width:32px; height:32px; border-radius:8px; background:var(--red-light); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .section-icon svg { width:16px; height:16px; color:var(--red); }
+  .section-header h2 { font-size:15px; font-weight:700; color:var(--text); }
+  .section-header span.step-label { font-size:12px; color:var(--text-muted); margin-left:auto; }
+  .section-body { padding:1.5rem; }
+
+  .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1rem; }
+
+  .field { display:flex; flex-direction:column; gap:6px; }
+  .field label { font-size:13px; font-weight:500; color:var(--text); display:flex; align-items:center; gap:4px; }
+  .required { color:var(--red); font-size:14px; }
+  .hint { font-size:11px; color:var(--text-light); font-weight:400; margin-left:4px; }
+
+  input[type="text"], input[type="date"], input[type="number"], select, textarea {
+    width:100%; padding:10px 14px; border:1.5px solid var(--border); border-radius:8px;
+    font-size:14px; font-family:'Noto Sans TC',sans-serif; color:var(--text);
+    background:var(--white); transition:border-color .15s, box-shadow .15s; outline:none; -webkit-appearance:none;
+  }
+  input:focus, select:focus, textarea:focus { border-color:var(--red); box-shadow:0 0 0 3px rgba(192,57,43,0.1); }
+  input::placeholder, textarea::placeholder { color:var(--text-light); }
+  select { cursor:pointer; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236B6B6B' d='M6 8L1 3h10z'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 14px center; padding-right:36px; }
+  textarea { resize:vertical; min-height:90px; line-height:1.6; }
+
+  /* 民國日期 */
+  .roc-row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .roc-row input[type="number"] { width:76px; text-align:center; }
+  .roc-row select { flex:1; min-width:70px; }
+  .roc-sep { font-size:14px; color:var(--text-muted); flex-shrink:0; }
+
+  /* A3 撤下區 */
+  .a3-block { display:none; background:var(--red-pale); border:1.5px solid var(--red-light); border-radius:10px; padding:14px 16px; margin-top:14px; }
+  .a3-block.show { display:block; }
+  .a3-block > label { font-size:13px; font-weight:600; color:var(--red); display:block; margin-bottom:10px; }
+
+  /* 護貝 toggle */
+  .toggle-group { display:flex; gap:8px; }
+  .toggle-btn { flex:1; padding:10px; border:1.5px solid var(--border); border-radius:8px; background:var(--bg); font-size:13px; font-weight:500; color:var(--text-muted); cursor:pointer; text-align:center; transition:all .15s; font-family:'Noto Sans TC',sans-serif; }
+  .toggle-btn.active { border-color:var(--red); background:var(--red-pale); color:var(--red); }
+  .toggle-btn:hover:not(.active) { border-color:#ccc; background:var(--white); }
+
+  /* 數量 */
+  .qty-stepper { display:flex; align-items:center; border:1.5px solid var(--border); border-radius:8px; overflow:hidden; }
+  .qty-btn { width:40px; height:40px; border:none; background:var(--bg); color:var(--text); font-size:18px; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background .1s; font-family:inherit; flex-shrink:0; }
+  .qty-btn:hover { background:var(--red-light); color:var(--red); }
+  .qty-input { width:70px; border:none; border-left:1.5px solid var(--border); border-right:1.5px solid var(--border); border-radius:0; text-align:center; font-size:16px; font-weight:600; padding:0 8px; height:40px; }
+  .qty-input:focus { box-shadow:none; border-color:var(--border); }
+
+  /* 上傳 */
+  .upload-area { border:2px dashed var(--border); border-radius:12px; padding:1.5rem; text-align:center; cursor:pointer; transition:all .2s; background:var(--bg); position:relative; }
+  .upload-area:hover, .upload-area.dragover { border-color:var(--red); background:var(--red-pale); }
+  .upload-area input { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%; }
+  .upload-icon { width:44px; height:44px; background:var(--red-light); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 10px; }
+  .upload-icon svg { width:22px; height:22px; color:var(--red); }
+  .upload-area p { font-size:14px; color:var(--text-muted); }
+  .upload-area small { font-size:12px; color:var(--text-light); display:block; margin-top:4px; }
+  .file-list { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .file-chip { display:flex; align-items:center; gap:6px; background:var(--white); border:1px solid var(--border); border-radius:20px; padding:4px 10px 4px 8px; font-size:12px; color:var(--text); }
+  .file-chip .thumb { width:24px; height:24px; border-radius:4px; object-fit:cover; background:var(--border); }
+  .file-chip button { width:16px; height:16px; border:none; background:none; color:var(--text-light); cursor:pointer; font-size:14px; display:flex; align-items:center; justify-content:center; border-radius:50%; padding:0; }
+  .file-chip button:hover { background:var(--red-light); color:var(--red); }
+
+  /* 摘要 */
+  .summary-card { background:var(--white); border-radius:16px; border:1px solid var(--border); overflow:hidden; box-shadow:var(--shadow); margin-bottom:1.5rem; }
+  .summary-header { background:var(--gold-light); border-bottom:1px solid #F0E68C; padding:1rem 1.5rem; display:flex; align-items:center; gap:8px; font-size:14px; font-weight:700; color:#7D6608; }
+  .summary-header svg { width:16px; height:16px; }
+  .summary-body { padding:1.25rem 1.5rem; }
+  .summary-row { display:flex; justify-content:space-between; align-items:flex-start; padding:8px 0; border-bottom:1px dashed var(--border); font-size:13px; gap:16px; }
+  .summary-row:last-child { border-bottom:none; }
+  .summary-row .label { color:var(--text-muted); flex-shrink:0; }
+  .summary-row .value { color:var(--text); font-weight:500; text-align:right; word-break:break-word; }
+  .summary-row .value.red { color:var(--red); }
+
+  .btn-submit { width:100%; padding:16px; background:var(--red); color:white; border:none; border-radius:12px; font-size:16px; font-weight:700; font-family:'Noto Sans TC',sans-serif; cursor:pointer; letter-spacing:0.05em; transition:background .2s, transform .1s; display:flex; align-items:center; justify-content:center; gap:8px; box-shadow:0 4px 16px rgba(192,57,43,0.3); }
+  .btn-submit:hover { background:var(--red-dark); }
+  .btn-submit:active { transform:scale(0.99); }
+  .btn-submit svg { width:18px; height:18px; }
+
+  .success-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:100; align-items:center; justify-content:center; padding:2rem; }
+  .success-overlay.show { display:flex; }
+  .success-modal { background:white; border-radius:20px; padding:2.5rem 2rem; max-width:400px; width:100%; text-align:center; box-shadow:var(--shadow-lg); animation:popIn .3s cubic-bezier(0.34,1.56,0.64,1); }
+  @keyframes popIn { from{opacity:0;transform:scale(0.8)} to{opacity:1;transform:scale(1)} }
+  .success-icon { width:72px; height:72px; background:var(--green-light); border-radius:50%; margin:0 auto 1.25rem; display:flex; align-items:center; justify-content:center; }
+  .success-icon svg { width:36px; height:36px; color:var(--green); }
+  .success-modal h3 { font-size:20px; font-weight:700; color:var(--text); margin-bottom:8px; font-family:'Noto Serif TC',serif; }
+  .success-modal p { font-size:14px; color:var(--text-muted); line-height:1.6; }
+  .order-id { display:inline-block; margin:16px auto 0; background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:8px 20px; font-size:13px; color:var(--text-muted); }
+  .order-id strong { font-size:18px; color:var(--red); display:block; letter-spacing:0.1em; }
+  .btn-close { margin-top:1.5rem; padding:12px 32px; background:var(--red); color:white; border:none; border-radius:10px; font-size:14px; font-weight:700; font-family:'Noto Sans TC',sans-serif; cursor:pointer; }
+  .btn-close:hover { background:var(--red-dark); }
+
+  .print-btn { background:none; border:1.5px solid var(--border); border-radius:8px; padding:8px 16px; font-size:13px; color:var(--text-muted); cursor:pointer; font-family:inherit; transition:all .15s; display:flex; align-items:center; gap:6px; margin-bottom:1.5rem; margin-left:auto; }
+  .print-btn:hover { border-color:var(--red); color:var(--red); }
+
+  .size-row { display:flex; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap; }
+  .size-row select { flex:2; min-width:160px; }
+  .size-row input[type="text"] { flex:1; min-width:110px; }
+  .size-row .row-qty { display:flex; align-items:center; gap:6px; flex-shrink:0; }
+  .size-row .row-qty .qty-stepper { border-radius:8px; }
+  .size-row .row-qty .qty-input { width:52px; }
+  .size-row .row-del { width:32px; height:32px; border:none; background:none; color:var(--text-light); cursor:pointer; font-size:18px; border-radius:6px; display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:background .1s; padding:0; }
+  .size-row .row-del:hover { background:var(--red-light); color:var(--red); }
+  .add-row-btn { display:flex; align-items:center; gap:6px; background:none; border:1.5px dashed var(--border); border-radius:8px; padding:8px 16px; font-size:13px; color:var(--text-muted); cursor:pointer; font-family:'Noto Sans TC',sans-serif; transition:all .15s; margin-top:4px; }
+  .add-row-btn:hover { border-color:var(--red); color:var(--red); }
+
+  .spinner { width:40px; height:40px; border:3px solid var(--red-light); border-top-color:var(--red); border-radius:50%; animation:spin .8s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+
+  input.error, select.error, textarea.error { border-color:#e74c3c; box-shadow:0 0 0 3px rgba(231,76,60,0.1); }
+  .error-msg { font-size:11px; color:#e74c3c; display:none; }
+  .error-msg.show { display:block; }
+  .divider { border:none; border-top:1px solid var(--border); margin:1rem 0; }
+  .footer { text-align:center; font-size:12px; color:var(--text-light); margin-top:3rem; padding-bottom:2rem; }
+
+  @media (max-width:560px) {
+    .grid-2 { grid-template-columns:1fr; }
+    .grid-3 { grid-template-columns:1fr 1fr; }
+    .header-inner { flex-wrap:wrap; gap:1rem; }
+    .order-number-badge { margin-left:0; }
+  }
+  @media print {
+    .btn-submit, .print-btn { display:none !important; }
+    .section { box-shadow:none !important; }
+    .header { background:var(--red) !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="logo-badge">喜美</div>
+    <div class="header-text">
+      <h1>喜美超市 美工委託製作單</h1>
+      <p>填寫完畢後送出，美工人員將盡快與您確認</p>
+    </div>
+    <div class="order-number-badge">單號<br><strong id="orderNum">--</strong></div>
+  </div>
+</div>
+
+<div class="progress-bar">
+  <div class="progress-inner">
+    <div class="step active" id="stepBar1"><div class="step-dot">1</div><span>聯絡資訊</span></div>
+    <div class="step-line"></div>
+    <div class="step" id="stepBar2"><div class="step-dot">2</div><span>製作規格</span></div>
+    <div class="step-line"></div>
+    <div class="step" id="stepBar3"><div class="step-dot">3</div><span>內容素材</span></div>
+    <div class="step-line"></div>
+    <div class="step" id="stepBar4"><div class="step-dot">4</div><span>確認送出</span></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ① 聯絡資訊 -->
+  <div class="section" id="sec1">
+    <div class="section-header">
+      <div class="section-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg>
+      </div>
+      <h2>聯絡資訊</h2><span class="step-label">Step 1</span>
+    </div>
+    <div class="section-body">
+      <div class="grid-2" style="margin-bottom:1rem;">
+        <div class="field">
+          <label>委託人姓名 <span class="required">*</span></label>
+          <input type="text" id="name" placeholder="請輸入姓名" oninput="updateSummary()">
+          <span class="error-msg" id="nameErr">請填寫姓名</span>
+        </div>
+        <div class="field">
+          <label>部門 / 單位 <span class="required">*</span></label>
+          <select id="dept" onchange="updateSummary()">
+            <option value="">請選擇部門或門市</option>
+            <optgroup label="總部">
+              <option>行銷企劃部</option>
+              <option>商品部</option>
+              <option>營業部</option>
+              <option>總經理室</option>
+              <option>財務部</option>
+              <option>資訊部</option>
+              <option>總務部</option>
+            </optgroup>
+            <optgroup label="事業體">
+              <option>寶盛珍</option>
+              <option>生鮮</option>
+              <option>綠波</option>
+            </optgroup>
+            <optgroup label="門市">
+              <option>1. 民權店</option>
+              <option>2. 復興店</option>
+              <option>3. 沿海店</option>
+              <option>5. 埔鹽店</option>
+              <option>7. 彰鹿店</option>
+              <option>8. 大村店</option>
+              <option>9. 和美店</option>
+              <option>10. 線西店</option>
+              <option>11. 龍井店</option>
+              <option>12. 清水店</option>
+              <option>13. 彰頂店</option>
+              <option>15. 大肚店</option>
+              <option>17. 梧棲店</option>
+              <option>18. 彰新店</option>
+              <option>19. 楓樹店</option>
+              <option>20. 大雅店</option>
+              <option>21. 大豐店</option>
+              <option>23. 國際店</option>
+              <option>25. 沙田店</option>
+              <option>26. 彰南店</option>
+              <option>29. 豐洲店</option>
+              <option>30. 昌平店</option>
+              <option>31. 中清店</option>
+              <option>32. 伸港店</option>
+              <option>36. 甲后店</option>
+              <option>37. 公安店</option>
+              <option>38. 外埔店</option>
+              <option>39. 進德店</option>
+              <option>40. 建國店</option>
+              <option>42. 金甲后店</option>
+              <option>43. 永豐店</option>
+              <option>45. 德美店</option>
+              <option>46. 芬園店</option>
+              <option>47. 番花店</option>
+              <option>48. 中正店</option>
+              <option>49. 社興店</option>
+            </optgroup>
+          </select>
+          <span class="error-msg" id="deptErr">請選擇部門</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>委託截止日期 <span class="required">*</span></label>
+        <input type="date" id="deadline" onchange="updateSummary()" style="max-width:220px;">
+        <span class="error-msg" id="deadlineErr">請選擇截止日期</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ② 製作規格 -->
+  <div class="section" id="sec2">
+    <div class="section-header">
+      <div class="section-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+      </div>
+      <h2>製作規格</h2><span class="step-label">Step 2</span>
+    </div>
+    <div class="section-body">
+
+      <div class="field" style="margin-bottom:0.75rem;">
+        <label>尺寸規格與數量 <span class="required">*</span><span class="hint">（可新增多筆）</span></label>
+        <span class="error-msg" id="sizeErr" style="margin-top:2px;">請至少填寫一筆尺寸</span>
+      </div>
+
+      <div id="sizeRows"></div>
+
+      <button type="button" class="add-row-btn" onclick="addSizeRow()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:14px;height:14px;"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        新增尺寸
+      </button>
+
+      <!-- A3 撤下日期（有任一列選A3才顯示） -->
+      <div class="a3-block" id="a3Block">
+        <label>最後撤下日期（民國）</label>
+        <div class="roc-row">
+          <input type="number" id="rocYear" placeholder="114" min="100" max="200" oninput="updateSummary()">
+          <span class="roc-sep">年</span>
+          <select id="rocMonth" onchange="updateSummary()">
+            <option value="">月</option>
+            <option>1</option><option>2</option><option>3</option><option>4</option>
+            <option>5</option><option>6</option><option>7</option><option>8</option>
+            <option>9</option><option>10</option><option>11</option><option>12</option>
+          </select>
+          <span class="roc-sep">月</span>
+          <select id="rocDay" onchange="updateSummary()">
+            <option value="">日</option>
+          </select>
+          <span class="roc-sep">日</span>
+        </div>
+      </div>
+
+      <div style="margin-top:1.25rem;" class="field">
+        <label>護貝處理</label>
+        <div class="toggle-group" style="max-width:240px;">
+          <button class="toggle-btn active" data-group="laminate" data-val="不需要" onclick="toggle(this)">不需要</button>
+          <button class="toggle-btn" data-group="laminate" data-val="需要" onclick="toggle(this)">需要</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ③ 內容與素材 -->
+  <div class="section" id="sec3">
+    <div class="section-header">
+      <div class="section-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      </div>
+      <h2>內容與素材</h2><span class="step-label">Step 3</span>
+    </div>
+    <div class="section-body">
+
+      <div class="field" style="margin-bottom:1.25rem;">
+        <label>上傳參考圖片 / 素材<span class="hint">（可複選，最多 10 個）</span><span class="hint" style="color:var(--red);margin-left:6px;">檔案太多或太大可直接傳 LINE</span></label>
+        <div class="upload-area" id="uploadArea">
+          <input type="file" id="fileInput" accept="image/*,.pdf,.ai,.psd" multiple onchange="handleFiles(this.files)">
+          <div class="upload-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+          </div>
+          <p>點擊或拖曳上傳圖片</p>
+          <small>支援 JPG、PNG、PDF、AI、PSD，單檔最大 20MB</small>
+        </div>
+        <div class="file-list" id="fileList"></div>
+      </div>
+
+      <div class="field" style="margin-bottom:1.25rem;">
+        <label>主標題<span class="hint">（如委託不是新的可直接上傳圖片即可）</span></label>
+        <input type="text" id="title" placeholder="例：週年慶特惠 全館 8 折起" oninput="updateSummary()">
+      </div>
+
+      <div class="field" style="margin-bottom:1.25rem;">
+        <label>活動日期</label>
+        <input type="text" id="subtitle" placeholder="例：10/1（二）～ 10/7（一）" oninput="updateSummary()">
+      </div>
+
+      <div class="field" style="margin-bottom:1.25rem;">
+        <label>詳細內容說明</label>
+        <textarea id="content" placeholder="請詳細描述需要呈現的文字內容、版面配置需求、特別強調的重點等..." oninput="updateSummary()"></textarea>
+      </div>
+
+      <div class="field">
+        <label>其他備注</label>
+        <textarea id="note" rows="2" placeholder="有無特定字型、特殊版面要求、參考範例連結等..."></textarea>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ④ 總覽 -->
+  <div class="summary-card" id="sec4">
+    <div class="summary-header">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+      委託資訊總覽
+    </div>
+    <div class="summary-body" id="summaryBody">
+      <p style="font-size:13px;color:var(--text-light);text-align:center;padding:1rem 0;">請先填寫上方表單</p>
+    </div>
+  </div>
+
+  <button class="btn-submit" onclick="submitForm()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    送出委託單
+  </button>
+  <p style="text-align:center;font-size:12px;color:var(--text-light);margin-top:12px;">送出後美工人員將於 1 個工作天內與您確認製作細節</p>
+
+  <div class="footer">喜美超市 美工部門 · 如有問題請洽服務台分機 112</div>
+</div>
+
+<!-- 成功 Modal -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-modal">
+    <div class="success-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <h3>委託單送出成功！</h3>
+    <p>美工人員將盡快審閱您的需求<br>並於 <strong>1 個工作天</strong>內與您確認</p>
+    <div class="order-id">委託單號<br><strong id="successOrderNum"></strong></div>
+    <br>
+    <button class="btn-close" onclick="closeSuccess()">確認關閉</button>
+  </div>
+</div>
+
+<!-- 送出中 Loading -->
+<div class="success-overlay" id="loadingOverlay">
+  <div class="success-modal" style="padding:2rem;">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:16px;">
+      <div class="spinner"></div>
+      <p style="font-size:15px;color:var(--text-muted);">送出中，請稍候...</p>
+    </div>
+  </div>
+</div>
+
+<!-- 錯誤 Modal -->
+<div class="success-overlay" id="errorOverlay">
+  <div class="success-modal">
+    <div class="success-icon" style="background:#FDEDEC;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#C0392B" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </div>
+    <h3 style="color:var(--red);">送出失敗</h3>
+    <p>網路或系統發生問題，請稍後再試<br>或直接聯絡美工人員</p>
+    <br>
+    <button class="btn-close" onclick="document.getElementById('errorOverlay').classList.remove('show')">關閉</button>
+  </div>
+</div>
+
+<script>
+// 產生單號
+function genOrderNum() {
+  const d = new Date();
+  const y = d.getFullYear().toString().slice(2);
+  const m = String(d.getMonth()+1).padStart(2,'0');
+  const day = String(d.getDate()).padStart(2,'0');
+  const rand = String(Math.floor(Math.random()*1000)).padStart(3,'0');
+  return `XM${y}${m}${day}-${rand}`;
+}
+const orderNum = genOrderNum();
+document.getElementById('orderNum').textContent = orderNum;
+
+// 截止預設7天後
+const dd = new Date(); dd.setDate(dd.getDate()+7);
+document.getElementById('deadline').value = dd.toISOString().split('T')[0];
+
+// 填充日（1-31）
+(function fillDays(){
+  const sel = document.getElementById('rocDay');
+  for(let i=1;i<=31;i++){
+    const o = document.createElement('option');
+    o.textContent = i; o.value = i;
+    sel.appendChild(o);
+  }
+})();
+
+// Toggle
+function toggle(btn) {
+  const g = btn.dataset.group;
+  document.querySelectorAll(`[data-group="${g}"]`).forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  updateSummary();
+}
+
+// 數量（per row handled by adjustRowQty）
+
+// 尺寸選項 HTML
+const SIZE_OPTIONS = `
+  <option value="">請選擇尺寸</option>
+  <optgroup label="海報 / 立牌">
+    <option value="A4|210 × 297 mm">A4（210 × 297 mm）</option>
+    <option value="A3|297 × 420 mm">A3（297 × 420 mm）</option>
+    <option value="A2|420 × 594 mm">A2（420 × 594 mm）</option>
+    <option value="A1|594 × 841 mm">A1（594 × 841 mm）</option>
+    <option value="B4|257 × 364 mm">B4（257 × 364 mm）</option>
+  </optgroup>
+  <optgroup label="DM / 傳單">
+    <option value="A5|148 × 210 mm">A5（148 × 210 mm）</option>
+    <option value="明信片|100 × 148 mm">明信片（100 × 148 mm）</option>
+  </optgroup>
+  <optgroup label="橫幅">
+    <option value="橫幅小|60 × 180 cm">橫幅小（60 × 180 cm）</option>
+    <option value="橫幅中|90 × 270 cm">橫幅中（90 × 270 cm）</option>
+    <option value="橫幅大|120 × 360 cm">橫幅大（120 × 360 cm）</option>
+  </optgroup>
+  <option value="custom">自訂尺寸</option>`;
+
+let rowCount = 0;
+
+function addSizeRow(presetVal, customVal, qty) {
+  rowCount++;
+  const id = rowCount;
+  const div = document.createElement('div');
+  div.className = 'size-row';
+  div.id = `sizeRow-${id}`;
+  div.innerHTML = `
+    <select onchange="onRowSizeChange(this,${id})">${SIZE_OPTIONS}</select>
+    <input type="text" placeholder="自訂尺寸（選常用可留空）" oninput="updateSummary()">
+    <div class="row-qty">
+      <div class="qty-stepper">
+        <button type="button" class="qty-btn" onclick="adjustRowQty(${id},-1)">−</button>
+        <input type="number" class="qty-input" value="1" min="1" max="9999" oninput="updateSummary()">
+        <button type="button" class="qty-btn" onclick="adjustRowQty(${id},1)">+</button>
+      </div>
+      <span style="font-size:13px;color:var(--text-muted);">份</span>
+    </div>
+    <button type="button" class="row-del" onclick="removeSizeRow(${id})" title="刪除此列">×</button>`;
+  document.getElementById('sizeRows').appendChild(div);
+  const sel = div.querySelector('select');
+  const cust = div.querySelector('input[type="text"]');
+  const qtyInput = div.querySelector('.qty-input');
+  if(presetVal){ sel.value = presetVal; if(presetVal !== 'custom' && presetVal) cust.value = presetVal.split('|')[1]||''; }
+  if(customVal) cust.value = customVal;
+  if(qty) qtyInput.value = qty;
+  checkA3();
+  updateSummary();
+}
+
+function onRowSizeChange(sel, id) {
+  const row = document.getElementById(`sizeRow-${id}`);
+  const cust = row.querySelector('input[type="text"]');
+  if(sel.value === 'custom'){ cust.value=''; cust.focus(); }
+  else if(sel.value){ cust.value = sel.value.split('|')[1]||''; }
+  else { cust.value=''; }
+  checkA3();
+  updateSummary();
+}
+
+function adjustRowQty(id, delta) {
+  const row = document.getElementById(`sizeRow-${id}`);
+  const input = row.querySelector('.qty-input');
+  input.value = Math.max(1, Math.min(9999, (parseInt(input.value)||1)+delta));
+  updateSummary();
+}
+
+function removeSizeRow(id) {
+  const row = document.getElementById(`sizeRow-${id}`);
+  if(document.querySelectorAll('.size-row').length <= 1) return;
+  row.remove();
+  checkA3();
+  updateSummary();
+}
+
+function checkA3() {
+  const hasA3 = [...document.querySelectorAll('.size-row select')].some(s=>s.value==='A3|297 × 420 mm');
+  document.getElementById('a3Block').classList.toggle('show', hasA3);
+}
+
+function getSizeRows() {
+  return [...document.querySelectorAll('.size-row')].map(row=>{
+    const sel = row.querySelector('select');
+    const cust = row.querySelector('input[type="text"]').value.trim();
+    const qty = row.querySelector('.qty-input').value;
+    const label = sel.value && sel.value!=='custom' ? sel.value.split('|')[0] : '自訂';
+    const size = cust || (sel.value && sel.value!=='custom' ? sel.value.split('|')[1] : '');
+    return { label, size, qty: parseInt(qty)||1, display: size ? `${label!=='自訂'?label+' ':''}${size} × ${qty}份` : '' };
+  }).filter(r=>r.size||r.label!=='自訂');
+}
+
+// 日期格式化
+function fmtDate(v) {
+  if(!v) return '';
+  const d = new Date(v);
+  return `${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')}`;
+}
+
+// 摘要
+function updateSummary() {
+  const name = document.getElementById('name').value;
+  const dept = document.getElementById('dept').value;
+  const dl = document.getElementById('deadline').value;
+
+  const sp = document.getElementById('sizePreset');
+  const spKey = sp ? sp.value : '';
+  const sizeLabel = spKey && spKey!=='custom' ? spKey.split('|')[0] : '自訂';
+  const csz = document.getElementById('customSize') ? document.getElementById('customSize').value : '';
+  const sizeDisplay = csz ? `${sizeLabel!=='自訂'?sizeLabel+'  ':''}${csz}` : (sizeLabel!=='自訂'?sizeLabel:'—');
+
+  const isA3 = [...document.querySelectorAll('.size-row select')].some(s=>s.value==='A3|297 × 420 mm');
+  const ry = document.getElementById('rocYear').value;
+  const rm = document.getElementById('rocMonth').value;
+  const rd = document.getElementById('rocDay').value;
+  const rocDate = (isA3 && ry && rm && rd) ? `民國 ${ry} 年 ${rm} 月 ${rd} 日` : null;
+
+  const sizeRows = getSizeRows();
+  const laminate = document.querySelector('[data-group="laminate"].active')?.dataset.val||'';
+  const qty = null;
+  const ttl = document.getElementById('title').value;
+  const sub = document.getElementById('subtitle').value;
+  const content = document.getElementById('content').value;
+
+  const rows = [
+    { label:'委託人', value: name||'—' },
+    { label:'部門 / 單位', value: dept||'—' },
+    { label:'委託截止', value: dl?fmtDate(dl):'—' },
+    null,
+    ...sizeRows.map((r,i)=>({ label: i===0?'尺寸 / 數量':' ', value:`${r.label!=='自訂'?r.label+' ':''}${r.size}　× ${r.qty} 份`, red: i===0 })),
+    isA3&&rocDate ? { label:'最後撤下日期', value: rocDate } : null,
+    { label:'護貝', value: laminate||'—' },
+    null,
+    ttl ? { label:'主標題', value: ttl } : null,
+    sub ? { label:'活動日期', value: sub } : null,
+    { label:'內容說明', value: content?(content.length>60?content.slice(0,60)+'…':content):'—' },
+    uploadedFiles.length ? { label:'附件', value:`${uploadedFiles.length} 個檔案` } : null,
+  ].filter(Boolean);
+
+  document.getElementById('summaryBody').innerHTML = rows.map(r=>{
+    if(!r) return '<hr class="divider">';
+    return `<div class="summary-row"><span class="label">${r.label}</span><span class="value${r.red?' red':''}">${r.value}</span></div>`;
+  }).join('');
+}
+
+// 上傳
+const uploadedFiles = [];
+function handleFiles(files) {
+  for(const f of files){
+    if(uploadedFiles.length>=10) break;
+    if(!uploadedFiles.find(x=>x.name===f.name&&x.size===f.size)) uploadedFiles.push(f);
+  }
+  renderFiles(); updateSummary();
+}
+function renderFiles() {
+  const list = document.getElementById('fileList');
+  list.innerHTML='';
+  uploadedFiles.forEach((f,i)=>{
+    const chip = document.createElement('div'); chip.className='file-chip';
+    if(f.type.startsWith('image/')){
+      const img=document.createElement('img'); img.className='thumb'; img.src=URL.createObjectURL(f); chip.appendChild(img);
+    } else {
+      const ic=document.createElement('div'); ic.className='thumb';
+      ic.style.cssText='display:flex;align-items:center;justify-content:center;font-size:9px;color:#888;font-weight:600;';
+      ic.textContent=f.name.split('.').pop().toUpperCase(); chip.appendChild(ic);
+    }
+    const nm=document.createElement('span'); nm.textContent=f.name.length>18?f.name.slice(0,15)+'…':f.name; chip.appendChild(nm);
+    const del=document.createElement('button'); del.innerHTML='×';
+    del.onclick=()=>{ uploadedFiles.splice(i,1); renderFiles(); updateSummary(); };
+    chip.appendChild(del); list.appendChild(chip);
+  });
+}
+const ua=document.getElementById('uploadArea');
+ua.addEventListener('dragover',e=>{e.preventDefault();ua.classList.add('dragover');});
+ua.addEventListener('dragleave',()=>ua.classList.remove('dragover'));
+ua.addEventListener('drop',e=>{e.preventDefault();ua.classList.remove('dragover');handleFiles(e.dataTransfer.files);});
+
+// 驗證
+function validate() {
+  let ok = true;
+  const checks = [
+    {id:'name',errId:'nameErr',msg:'請填寫姓名'},
+    {id:'dept',errId:'deptErr',msg:'請選擇部門'},
+    {id:'deadline',errId:'deadlineErr',msg:'請選擇截止日期'},
+  ];
+  checks.forEach(({id,errId,msg})=>{
+    const el=document.getElementById(id), err=document.getElementById(errId);
+    if(!el.value.trim()){ el.classList.add('error'); err.textContent=msg; err.classList.add('show'); ok=false; }
+    else { el.classList.remove('error'); err.classList.remove('show'); }
+  });
+  const sizeRowData = getSizeRows();
+  const sizeErr = document.getElementById('sizeErr');
+  if(sizeRowData.length === 0){
+    sizeErr.classList.add('show'); ok=false;
+  } else {
+    sizeErr.classList.remove('show');
+  }
+  return ok;
+}
+['name','dept','deadline'].forEach(id=>{
+  const el=document.getElementById(id);
+  ['input','change'].forEach(ev=>el.addEventListener(ev,function(){
+    this.classList.remove('error');
+    const e=document.getElementById(id+'Err'); if(e)e.classList.remove('show');
+  }));
+});
+
+// Google Apps Script 網址
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzvCkhfcPtOpSzoRNRHmtFM0eEkhZw9KRn1gRaFaRn-LF0Jd4g3XpPcs1c3-PQUb5ljng/exec';
+
+// 送出
+async function submitForm() {
+  if(!validate()){ document.querySelector('.error')?.scrollIntoView({behavior:'smooth',block:'center'}); return; }
+
+  // 收集尺寸資料
+  const sizeRows = getSizeRows();
+  const sizesText = sizeRows.map(r=>`${r.label!=='自訂'?r.label+' ':''}${r.size} × ${r.qty}份`).join('\n');
+
+  // 收集所有欄位
+  const isA3 = [...document.querySelectorAll('.size-row select')].some(s=>s.value==='A3|297 × 420 mm');
+  const ry=document.getElementById('rocYear').value, rm=document.getElementById('rocMonth').value, rd=document.getElementById('rocDay').value;
+  const rocDate = (isA3&&ry&&rm&&rd) ? `民國${ry}年${rm}月${rd}日` : '';
+
+  const payload = {
+    orderNum : orderNum,
+    name     : document.getElementById('name').value,
+    dept     : document.getElementById('dept').value,
+    deadline : document.getElementById('deadline').value,
+    sizes    : sizesText,
+    rocDate  : rocDate,
+    laminate : document.querySelector('[data-group="laminate"].active')?.dataset.val||'',
+    title    : document.getElementById('title').value,
+    subtitle : document.getElementById('subtitle').value,
+    content  : document.getElementById('content').value,
+    note     : document.getElementById('note').value,
+  };
+
+  // 顯示 loading
+  document.getElementById('loadingOverlay').classList.add('show');
+
+  try {
+    await fetch(APPS_SCRIPT_URL, {
+      method : 'POST',
+      mode   : 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body   : JSON.stringify(payload),
+    });
+    // no-cors 無法讀回應，只要沒 throw 就視為成功
+    document.getElementById('loadingOverlay').classList.remove('show');
+    document.getElementById('successOrderNum').textContent = orderNum;
+    document.getElementById('successOverlay').classList.add('show');
+    document.querySelectorAll('.step').forEach(s=>{s.classList.remove('active');s.classList.add('done');});
+  } catch(err) {
+    document.getElementById('loadingOverlay').classList.remove('show');
+    document.getElementById('errorOverlay').classList.add('show');
+  }
+}
+function closeSuccess(){ document.getElementById('successOverlay').classList.remove('show'); }
+
+// 進度條捲動
+const secs=[
+  {el:document.getElementById('sec1'),bar:document.getElementById('stepBar1')},
+  {el:document.getElementById('sec2'),bar:document.getElementById('stepBar2')},
+  {el:document.getElementById('sec3'),bar:document.getElementById('stepBar3')},
+  {el:document.getElementById('sec4'),bar:document.getElementById('stepBar4')},
+];
+window.addEventListener('scroll',()=>{
+  const mid=window.scrollY+window.innerHeight/2;
+  let active=secs[0];
+  secs.forEach(s=>{if(s.el.offsetTop<=mid)active=s;});
+  secs.forEach(s=>{
+    s.bar.classList.remove('active');
+    if(s.el.offsetTop<active.el.offsetTop)s.bar.classList.add('done');
+  });
+  active.bar.classList.add('active');
+});
+
+// 初始化第一列尺寸
+addSizeRow();
+updateSummary();
+</script>
+</body>
+</html>
